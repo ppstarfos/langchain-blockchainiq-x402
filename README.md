@@ -1,5 +1,6 @@
 # LangChain tools for the Blockchain IQ x402 API
 
+[![CI](https://github.com/ppstarfos/langchain-blockchainiq-x402/actions/workflows/ci.yml/badge.svg)](https://github.com/ppstarfos/langchain-blockchainiq-x402/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-blue.svg)](https://www.typescriptlang.org/)
 
@@ -50,10 +51,12 @@ cp .env.example .env   # set AGENT_PRIVATE_KEY to a dedicated wallet with a litt
 npm run example        # runs the $0.01 brief call and prints data + settlement proof
 ```
 
-To verify the types without making a paid call:
+To verify the types and run the unit tests without making a paid call
+(the tests inject a fake fetch — no network, no real payments):
 
 ```bash
 npm run typecheck
+npm test
 ```
 
 ## Use in an agent
@@ -82,6 +85,33 @@ Each call returns a JSON string shaped as `{ "data": ..., "settlement": ... }`,
 where `settlement` carries the on-chain payment proof (payer, network,
 transaction hash) when the API provides it.
 
+A runnable version of this is in [`examples/agent.ts`](./examples/agent.ts)
+(`npm run example:agent`).
+
+### Custom options
+
+Use `createBlockchainIqTools` to override the defaults — for example a
+tighter spend cap, an explicit key instead of the environment variable,
+or an injected fetch for testing:
+
+```ts
+import { createBlockchainIqTools } from "./src/index.js";
+
+const { blockchainIqTools } = createBlockchainIqTools({
+  maxAmountPerPayment: 0.1, // USD cap per payment (default 0.6)
+  // privateKey: "0x...",   // defaults to process.env.AGENT_PRIVATE_KEY
+  // baseUrl: "https://www.blockchainiq.co/api/x402/v1",
+  // fetch: myPaidFetch,    // a fetch that already handles x402 payment
+});
+```
+
+| Option | Default | Description |
+| --- | --- | --- |
+| `privateKey` | `AGENT_PRIVATE_KEY` env var | Dedicated wallet key (a little USDC on Base) |
+| `baseUrl` | `https://www.blockchainiq.co/api/x402/v1` | API base URL |
+| `maxAmountPerPayment` | `0.6` | Per-payment spend cap in USD |
+| `fetch` | x402-wrapped global fetch | Inject a payment-capable fetch (or a fake in tests); when set, no private key is required |
+
 ## How it works
 
 1. The tool sends a plain `GET` request to the Blockchain IQ x402 endpoint.
@@ -91,11 +121,16 @@ transaction hash) when the API provides it.
 4. The API settles the payment and returns the data; the tool surfaces both
    the data and the settlement proof to the agent.
 
+## Changelog
+
+See [CHANGELOG.md](./CHANGELOG.md) for release history.
+
 ## Contributing
 
 Issues and pull requests are welcome. If you find a bug or want another
 Blockchain IQ endpoint wrapped as a tool, please open an issue describing
-the use case.
+the use case. See [CONTRIBUTING.md](./CONTRIBUTING.md) for development
+setup and safety rules.
 
 ## License
 
