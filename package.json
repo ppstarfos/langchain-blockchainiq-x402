@@ -1,1 +1,43 @@
-{"dependencies":{"@langchain/core":"^0.3.0","@x402/evm":"^2.30.0","@x402/fetch":"^2.30.0","viem":"^2.0.0","zod":"^3.23.0"},"description":"LangChain tool for the Blockchain IQ x402 pay-per-call crypto data API (USDC on Base, no API key). Draft prepared for the Blockchain IQ x402 bounty round (closes 2026-12-31 23:59 Central).","devDependencies":{"@types/node":"^26.6.6","tsx":"^4.0.0","typescript":"^5.0.0"},"name":"langchain-blockchainiq-x402","private":true,"scripts":{"example":"tsx src/example.ts","typecheck":"tsc --noEmit"},"type":"module","version":"0.1.0"}
+{
+  "name": "langchain-blockchainiq-x402",
+  "version": "0.1.0",
+  "description": "LangChain tools for the Blockchain IQ x402 pay-per-call crypto data API. Pay per request in USDC on Base via the x402 protocol, no account or API key required.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "author": "ppstarfos",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ppstarfos/langchain-blockchainiq-x402.git"
+  },
+  "homepage": "https://github.com/ppstarfos/langchain-blockchainiq-x402#readme",
+  "keywords": [
+    "langchain",
+    "x402",
+    "ai-agents",
+    "crypto-data",
+    "usdc",
+    "base",
+    "typescript",
+    "pay-per-call"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "example": "tsx src/example.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@langchain/core": "^0.3.0",
+    "@x402/evm": "^2.30.0",
+    "@x402/fetch": "^2.30.0",
+    "viem": "^2.0.0",
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "tsx": "^4.0.0",
+    "typescript": "^5.0.0"
+  }
+}
